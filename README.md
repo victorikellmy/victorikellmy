@@ -39,10 +39,10 @@
 ## 📈 Estatísticas no GitHub
 
 <div align="center">
-
-[![Estatísticas do GitHub](https://github-readme-stats.vercel.app/api?username=victorikellmy&show_icons=true&theme=dark&include_all_commits=true)](https://github.com/victorikellmy)
-[![Linguagens mais usadas](https://github-readme-stats.vercel.app/api/top-langs/?username=victorikellmy&layout=compact&langs_count=7&theme=dark)](https://github.com/victorikellmy)
-
+  <a href="https://github.com/victorikellmy">
+    <img height="165" src="https://github-readme-stats.vercel.app/api?username=victorikellmy&show_icons=true&theme=dark" alt="Estatísticas do GitHub"/>
+    <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=victorikellmy&layout=compact&langs_count=7&theme=dark" alt="Linguagens mais usadas"/>
+  </a>
 </div>
 
 <br>
