@@ -36,17 +36,6 @@
 
 ---
 
-## 📈 Estatísticas no GitHub
-
-<div align="center">
-  <a href="https://github.com/victorikellmy">
-    <img height="165" src="https://github-readme-stats.vercel.app/api?username=victorikellmy&show_icons=true&theme=dark" alt="Estatísticas do GitHub"/>
-    <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=victorikellmy&layout=compact&langs_count=7&theme=dark" alt="Linguagens mais usadas"/>
-  </a>
-</div>
-
-<br>
-
 <div align="center">
   <img src="https://cdn.dribbble.com/users/239755/screenshots/4557515/01-boba-fett_sticker_davegamez.gif" width="200" alt="Boba Fett GIF">
 </div>
