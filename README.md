@@ -3,7 +3,8 @@
 ### Analista de Sistemas · Desenvolvedor Full Stack (Java/Spring + React) · Agentes de automação · Infraestrutura
 
 🎓 Graduado em **Sistemas para Internet** (IFTO) · Pós-graduando em **Ciência de Dados**
-📍 Palmas, Tocantins · 💼 [LinkedIn](https://www.linkedin.com/in/victor-ferreira-94980a1a8)
+🤖 Certificado em **Construção e Deploy de Agentes de IA**, Data Science Academy (96 h, 100% de aproveitamento) · [credencial](https://mycourse.app/XcCIQIYcvCo3X5sxY)
+📍 Palmas, Tocantins · 💼 [LinkedIn](https://www.linkedin.com/in/victor-rikellmy-94980a1a8)
 
 ---
 
