@@ -95,5 +95,5 @@ Sou Analista de Sistemas na **Fundação Pró-Tocantins (FPTO)**. Lá eu desenho
 ---
 
 <div align="center">
-  <img src="alien-dev.gif" width="320" alt="Alienígena azul programando num notebook">
+  <img src="https://cdn.dribbble.com/users/239755/screenshots/4557515/01-boba-fett_sticker_davegamez.gif" width="200" alt="Boba Fett GIF">
 </div>
