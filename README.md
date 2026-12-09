@@ -83,14 +83,6 @@ Sou Analista de Sistemas na **Fundação Pró-Tocantins (FPTO)**. Lá eu desenho
   <img align="center" alt="Android" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original.svg">
 </div>
 
----
-
-## 📊 Atividade
-
-<div align="center">
-  <img height="160" src="https://github-readme-stats.vercel.app/api?username=victorikellmy&show_icons=true&locale=pt-br&hide_border=true&count_private=true">
-  <img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=victorikellmy&layout=compact&locale=pt-br&hide_border=true">
-</div>
 
 ---
 
