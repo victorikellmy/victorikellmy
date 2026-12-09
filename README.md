@@ -1,6 +1,6 @@
 # Olá 👋, eu sou o Victor Rikellmy
 
-### Analista de Sistemas · Desenvolvedor Full Stack (Java/Spring + React) · Infraestrutura e Segurança
+### Analista de Sistemas · Desenvolvedor Full Stack (Java/Spring + React) · Agentes de automação · Infraestrutura
 
 🎓 Graduado em **Sistemas para Internet** (IFTO) · Pós-graduando em **Ciência de Dados**
 📍 Palmas, Tocantins · 💼 [LinkedIn](https://www.linkedin.com/in/victor-ferreira-94980a1a8)
@@ -9,29 +9,57 @@
 
 ## 🚀 Sobre mim
 
-- 💼 **Analista de Sistemas na Fundação Pró-Tocantins (FPTO):** desenvolvo de ponta a ponta (back-end, front-end, app Android, deploy) os sistemas internos de patrimônio, frota, almoxarifado e diárias usados no dia a dia da Fundação.
-- ☕ **Back-end:** Java 21 e Spring Boot 3 (Web, Data JPA, Security), migrações com Flyway e PostgreSQL, com foco em sistemas seguros e testados.
-- ⚛️ **Front-end:** React 19 com TypeScript e Vite, TanStack Query e um design system próprio com tema claro e escuro. Também uso Thymeleaf.
-- 🔐 **Infraestrutura e segurança:** Linux, Docker, Active Directory (Samba AD/DC e Windows Server), login via LDAP e adequação à LGPD.
-- 📊 **Dados:** extração, tratamento e visualização de dados para apoiar decisões.
-- 🚀 Cofundador da **Noova System**, empresa de software de gestão empresarial.
+Sou Analista de Sistemas na **Fundação Pró-Tocantins (FPTO)**. Lá eu desenho e desenvolvo, sozinho e de ponta a ponta, um **ecossistema de mais de 15 sistemas**: web, apps Android, agentes de automação e a infraestrutura que roda tudo isso. Vários deles nasceram como reconstrução de sistemas PHP antigos, trazendo junto a migração de dados e de senhas.
+
+- ☕ **Back-end:** Java 21 a 26, Spring Boot 3 e 4, Spring Security, Spring Modulith, JPA, Flyway, PostgreSQL e Oracle
+- ⚛️ **Front-end:** React 19 + TypeScript + Vite, Thymeleaf e um design system próprio com tema claro e escuro
+- 📱 **Mobile:** Android com Kotlin e Jetpack Compose, modo offline, leitor de código de barras e biometria
+- 🤖 **Automação:** agentes em Python com Playwright que conciliam e lançam pagamentos num ERP web, com aprovação humana; chatbot de WhatsApp
+- 🔐 **Infra e segurança:** Linux, Docker, Active Directory (Samba AD/DC e Windows Server), LDAP/LDAPS, monitoramento e LGPD
+- 🚀 Cofundador da **Noova System**, empresa de software de gestão empresarial
+
+> Os sistemas da Fundação têm código privado. Abaixo descrevo o que cada um faz e com que tecnologia foi feito. Faço demonstrações mediante solicitação.
 
 ---
 
-## ⭐ Projeto em destaque
+## 🤖 Agentes e automação
 
-### [Sistema de Gestão Patrimonial e Frota (FPTO)](https://github.com/victorikellmy/sistema-patrimonial-fpto)
-Plataforma interna em produção que reúne controle de patrimônio, levantamentos patrimoniais, gestão de frota (abastecimentos, cautelas, seguros e sinistros), requerimento de diárias e relatórios em PDF e Excel. Tem controle de acesso por perfil, trilha de auditoria, app Android para uso em campo e 50 testes automatizados.
+| Projeto | O que faz | Stack |
+|---|---|---|
+| **Agente de comprovantes** | Lê os comprovantes de pagamento do dia (PDFs do banco), separa um PDF por comprovante e concilia cada um com o lançamento de Contas a Pagar no ERP web. O casamento segue regras explícitas: código de barras, valor + CNPJ/CPF ou chave Pix, e valor + conta + data. Também detecta duplicidade, pagamento em partes e lançamentos ambíguos. Tudo o que é incerto vai para a confirmação de um responsável, e nenhum dado financeiro fica no repositório. | `Python` `Playwright` `pdftotext` `SQLite` |
+| **Agente de solicitações de pagamento** | Lê os PDFs de compras, monta a solicitação de pagamento, cadastra o fornecedor que falta e lança no ERP só o que foi liberado. Tem um painel no sistema de Almoxarifado com fila de execuções, histórico de quem pediu e botão "liberar e lançar" com confirmação. | `Python` `Playwright` `Spring Boot` |
+| **Chatbot de WhatsApp** | Faz a triagem do atendimento pela API oficial da Meta: menu interativo, encaminhamento por setor e transferência para um atendente humano, com o bot voltando a responder sozinho depois de um tempo. | `Node.js` `Express` `WhatsApp Cloud API` `SQLite` |
 
-`Java 21` `Spring Boot 3` `React 19` `TypeScript` `PostgreSQL` `Docker` `LDAP/AD`
+---
 
-> O código-fonte é privado (pertence à Fundação). O repositório vitrine mostra a arquitetura, as funcionalidades e as decisões técnicas.
+## 🏢 Ecossistema de gestão da FPTO
 
-<!--
-## 🤝 Projetos em equipe
-Liste só os projetos em que você realmente trabalhou e diga qual foi o seu papel.
-- [Magneton: mapa de calor de fluxo de pessoas (HackaRun)](https://github.com/murillomagnnosr/Magneton): SEU PAPEL AQUI
--->
+| Sistema | O que faz | Stack |
+|---|---|---|
+| ⭐ **[Gestão Patrimonial e Frota](https://github.com/victorikellmy/sistema-patrimonial-fpto)** | Cerca de 2 mil bens patrimoniais, levantamentos em campo, frota (abastecimentos, cautelas, seguros e sinistros), diárias, relatórios em PDF e Excel, auditoria e 50 testes automatizados | `Java 21` `Spring Boot 3` `React 19` `TypeScript` `PostgreSQL` `Docker` |
+| **Almoxarifado** | Materiais, compras, entradas e saídas por bipagem, setores, importação de catálogo, integração com o Patrimônio, login pelo Active Directory (LDAPS) e API REST para o app | `Java 26` `Spring Boot 4` `Spring Modulith` `Thymeleaf` `PostgreSQL` |
+| **Financeiro** | Solicitações de pagamento, fila financeira, fluxo de caixa, orçamento, plano de contas, centros de custo, prestação de contas, contabilidade, fornecedores e comprovantes | `Java 25` `Spring Boot 4` `Spring Modulith` `Flyway` `PostgreSQL` |
+| **Recursos Humanos** | Colaboradores, folha, férias, ponto e frequência, afastamentos, benefícios, avaliações de desempenho, pesquisa de clima, recrutamento, onboarding, treinamentos, indicadores e portal do colaborador, com dados migrados de uma plataforma de RH externa | `Java 21` `Spring Boot 3` `Thymeleaf` `PostgreSQL` |
+| **Pecúlio Militar** | Processos de pecúlio, cadastro de militares, adiantamentos e ofícios, com **identificação por impressão digital** (SourceAFIS) e assinatura digital de documentos | `Java 26` `Spring Boot 4` `SourceAFIS` `PDFBox` |
+| **Plano de saúde (Protocantins)** | Reconstrução do sistema PHP antigo: titulares, dependentes, mensalidades, atendimentos, estatísticas, comunicados e um portal de autoatendimento para o titular, com trilha de auditoria e login por LDAP | `Java 21` `Spring Boot 3` `Thymeleaf` `PostgreSQL` `LDAP` |
+| **Transportes** | Reconstrução do sistema PHP: frota, deslocamentos, manutenções, cautelas com termo em PDF e fluxo de diárias (solicitada → confirmada → deferida → paga). As senhas MD5 antigas viram BCrypt no primeiro acesso | `Java 21` `Spring Boot 3` `Thymeleaf` `Flyway` |
+| **Relatórios FA-Saúde** | Portal de relatórios que lê dados do banco Oracle em modo somente leitura | `Java 25` `Spring Boot` `Oracle` |
+| **Jurídico** *(em desenvolvimento)* | Processos, agenda, conselho, documentos e pessoas | `Java 21` `Spring Boot 4` `Thymeleaf` |
+| **Clínicas** *(em desenvolvimento)* | Gestão de clínicas multidisciplinares: pacientes, agendamento, convênios, guias de autorização, procedimentos TUSS e tabela de preços | `Java 21` `Spring Boot 3` `Flyway` `PostgreSQL` |
+
+### 🧩 Plataforma e infraestrutura
+
+| Projeto | O que faz | Stack |
+|---|---|---|
+| **fpto-commons** | Biblioteca compartilhada pelos serviços: erros padronizados (RFC 7807), paginação, ID de correlação entre serviços e envelope de eventos para RabbitMQ, com versionamento semântico dos contratos | `Java 25` `Spring Boot 4` |
+| **Infra Monitor** | Painel em tempo real dos servidores: containers Docker, CPU, RAM e rede, discos, backups, atualizações pendentes, Active Directory/DNS e alertas. Coleta por SSH e PowerShell e envia as atualizações por WebSocket | `Java 25` `Spring Boot 4` `React 19` `Tailwind` `WebSocket` `Docker` |
+
+### 📱 Apps Android
+
+| App | O que faz | Stack |
+|---|---|---|
+| **Patrimônio** | Levantamento patrimonial em campo com checklist, foto, leitura de código de barras e QR, **modo offline** com fila de envio, frota e diárias por perfil, e credenciais guardadas de forma criptografada | `Kotlin` `Jetpack Compose` `Retrofit` |
+| **Almoxarifado** | Saída de materiais por bipagem e acompanhamento do almoxarifado, com desbloqueio por biometria | `Android` `Biometric API` |
 
 ---
 
@@ -43,13 +71,13 @@ Liste só os projetos em que você realmente trabalhou e diga qual foi o seu pap
   <img align="center" alt="Python" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg">
   <img align="center" alt="TypeScript" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg">
   <img align="center" alt="React" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg">
-  <img align="center" alt="JavaScript" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-plain.svg">
-  <img align="center" alt="HTML5" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg">
-  <img align="center" alt="CSS3" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg">
+  <img align="center" alt="Kotlin" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kotlin/kotlin-original.svg">
+  <img align="center" alt="Node.js" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg">
   <img align="center" alt="PostgreSQL" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg">
+  <img align="center" alt="Oracle" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/oracle/oracle-original.svg">
   <img align="center" alt="Docker" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg">
   <img align="center" alt="Linux" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg">
-  <img align="center" alt="Kotlin" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kotlin/kotlin-original.svg">
+  <img align="center" alt="Android" height="40" width="45" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original.svg">
 </div>
 
 ---
