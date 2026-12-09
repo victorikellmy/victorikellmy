@@ -31,7 +31,7 @@ Sou Analista de Sistemas na **Fundação Pró-Tocantins (FPTO)**. Lá eu desenho
 | **[Agente de solicitações de pagamento](https://github.com/victorikellmy/agentes-financeiros-fpto)** | Lê os PDFs de compras, monta a solicitação de pagamento, cadastra o fornecedor que falta e lança no ERP só o que foi liberado. Tem um painel no sistema de Almoxarifado com fila de execuções, histórico de quem pediu e botão "liberar e lançar" com confirmação. | `Python` `Playwright` `Spring Boot` |
 | **[Agentes do plano de saúde](https://github.com/victorikellmy/fa-saude-gestao)** | Cadeia mensal de agentes (dependentes, faixa etária e consignação) com **revisão por IA (Claude)**. A regra é aplicada pelo código, a IA só pode barrar casos estranhos, e nenhum nome ou CPF sai do servidor. | `Java` `Spring Boot` `Anthropic SDK` |
 | **[Agentes de infraestrutura](https://github.com/victorikellmy/infra-monitor-fpto)** | Agentes com **Spring AI + Claude** que usam os serviços do monitor como ferramentas, com guardrails em camadas e aprovação humana registrada. | `Spring AI` `Claude` |
-| **Chatbot de WhatsApp** | Faz a triagem do atendimento pela API oficial da Meta: menu interativo, encaminhamento por setor e transferência para um atendente humano, com o bot voltando a responder sozinho depois de um tempo. | `Node.js` `Express` `WhatsApp Cloud API` `SQLite` |
+| **[Chatbot de WhatsApp](https://github.com/victorikellmy/chatbot-whatsapp-triagem)** | Faz a triagem do atendimento pela API oficial da Meta: menu interativo, encaminhamento por setor e transferência para um atendente humano, com o bot voltando a responder sozinho depois de um tempo. | `Node.js` `Express` `WhatsApp Cloud API` `SQLite` |
 
 ---
 
@@ -47,14 +47,14 @@ Sou Analista de Sistemas na **Fundação Pró-Tocantins (FPTO)**. Lá eu desenho
 | **[Plano de saúde (Protocantins)](https://github.com/victorikellmy/plano-saude-protocantins)** | Reconstrução do sistema PHP antigo: titulares, dependentes, mensalidades, atendimentos, estatísticas, comunicados e um portal de autoatendimento para o titular, com trilha de auditoria e login por LDAP | `Java 21` `Spring Boot 3` `Thymeleaf` `PostgreSQL` `LDAP` |
 | **[Transportes](https://github.com/victorikellmy/sistema-transportes-fpto)** | Reconstrução do sistema PHP: frota, deslocamentos, manutenções, cautelas com termo em PDF e fluxo de diárias (solicitada → confirmada → deferida → paga). As senhas MD5 antigas viram BCrypt no primeiro acesso | `Java 21` `Spring Boot 3` `Thymeleaf` `Flyway` |
 | **[FA-Saúde](https://github.com/victorikellmy/fa-saude-gestao)** | Portal do plano de saúde: auditoria, glosas, faturamento, coparticipação, consignação, carteirinha, reembolso e chamados, com leitura somente leitura da base do plano e agentes de IA | `Java 25` `Spring Boot` `Oracle` `PostgreSQL` `Claude` |
-| **Jurídico** *(em desenvolvimento)* | Processos, agenda, conselho, documentos e pessoas | `Java 21` `Spring Boot 4` `Thymeleaf` |
-| **Clínicas** *(em desenvolvimento)* | Gestão de clínicas multidisciplinares: pacientes, agendamento, convênios, guias de autorização, procedimentos TUSS e tabela de preços | `Java 21` `Spring Boot 3` `Flyway` `PostgreSQL` |
+| **[Jurídico](https://github.com/victorikellmy/sistema-juridico-fpto)** *(em desenvolvimento)* | Processos, agenda, conselho, documentos e pessoas | `Java 21` `Spring Boot 4` `Thymeleaf` |
+| **[Clínicas](https://github.com/victorikellmy/sistema-clinicas)** *(em desenvolvimento)* | Gestão de clínicas multidisciplinares: pacientes, agendamento, convênios, guias de autorização, procedimentos TUSS e tabela de preços | `Java 21` `Spring Boot 3` `Flyway` `PostgreSQL` |
 
 ### 🧩 Plataforma e infraestrutura
 
 | Projeto | O que faz | Stack |
 |---|---|---|
-| **fpto-commons** | Biblioteca compartilhada pelos serviços: erros padronizados (RFC 7807), paginação, ID de correlação entre serviços e envelope de eventos para RabbitMQ, com versionamento semântico dos contratos | `Java 25` `Spring Boot 4` |
+| **[fpto-commons](https://github.com/victorikellmy/biblioteca-fpto-commons)** | Biblioteca compartilhada pelos serviços: erros padronizados (RFC 7807), paginação, ID de correlação entre serviços e envelope de eventos para RabbitMQ, com versionamento semântico dos contratos | `Java 25` `Spring Boot 4` |
 | **[Infra Monitor](https://github.com/victorikellmy/infra-monitor-fpto)** | Painel em tempo real dos servidores: containers Docker, CPU, RAM e rede, discos, backups, atualizações pendentes, Active Directory/DNS e alertas. Coleta por SSH e PowerShell e envia as atualizações por WebSocket | `Java 25` `Spring Boot 4` `React 19` `Tailwind` `WebSocket` `Docker` |
 
 ### 📱 Apps Android
